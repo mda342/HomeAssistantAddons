@@ -1,3 +1,18 @@
+## [3.0.18] - 2026-10-10
+### Fork build (mda342)
+
+- Fix "A device can not be its own via device" for direct sub-device points. Meter1
+  `p8076`/`p8077`/`p8078` and the energy totals carried the same first `connections` pair as
+  the root psId device in their MQTT discovery payloads. Home Assistant's device registry
+  resolves an entity by its connections when identifiers have no entry, so the payload matched
+  the root device — and its `via_device` resolved to that same root, so HA rejected the config
+  and dropped 3–5 GoSungrow sensor entities on every sync.
+- `SetDeviceConfig`: when `swname != parentId`, only the child's unique connection pair
+  `{parentId, id}` is now declared; the parent's own pair `{swname, parentId}` is no longer
+  re-declared on the child. Root, group, endpoint, virtual and system device paths are
+  unchanged.
+- Updated per-arch binary sha256 for the v3.0.18 binaries (commit `8b97dd69`).
+
 ## [3.0.17] - 2026-10-01
 ### Fork build (mda342)
 
