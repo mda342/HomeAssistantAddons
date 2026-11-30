@@ -1,3 +1,17 @@
+## [3.0.20] - 2026-11-30
+### Fork build (mda342)
+
+- Restore Home Assistant metadata for the cloud irradiation points after the
+  v3.0.19 metadata fallback left `p83012`/`p83013` units and descriptions blank.
+  `p83012` is again published as `W/m²` with the `irradiance` device class;
+  `p83013` as `Wh/m²` with the sunny icon and no invalid irradiance device
+  class. Descriptive entity names are restored as well.
+- Updated per-arch binary sha256 for the v3.0.20 binaries.
+
+### Acknowledgements
+
+Thanks to [@roth-andreas](https://github.com/roth-andreas) (Andreas Roth) for the iSolarCloud encrypted-login and realtime MQTT data-path work in [gosungrow-home-assistant](https://github.com/roth-andreas/gosungrow-home-assistant). The v3.0.19 transport fix adapted the AES/ECB/PKCS7 and RSA key handling, `api_key_param` timestamp/nonce behaviour, and realtime/token-recovery approach from commits [`c2f6dd43`](https://github.com/roth-andreas/gosungrow-home-assistant/commit/c2f6dd436e013fab418593835a858d6825358694) and [`8d19415c`](https://github.com/roth-andreas/gosungrow-home-assistant/commit/8d19415cdc965d0bc7fa53968f629e76d436c9bd).
+
 ## [3.0.19] - 2026-11-30
 ### Fork build (mda342)
 
