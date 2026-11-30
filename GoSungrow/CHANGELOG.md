@@ -1,3 +1,15 @@
+## [3.0.21] - 2026-11-30
+### Fork build (mda342)
+
+- Fix repeated `homeassistant.components.mqtt.select` errors for
+  `select.gosungrow_options_options_gosungrow_option_service_state`. GoSungrow
+  lowercased the incoming selection before re-publishing it, so a Home Assistant
+  selection of `Restart` was echoed as `restart`, which is not one of the
+  discovered options (`Run`, `Restart`, `Stop`). Values are now trimmed and
+  canonicalised to those exact options; unknown values are ignored. This does
+  not add restart/stop behaviour — it only stops the invalid MQTT state.
+- Updated per-arch binary sha256 for the v3.0.21 binaries.
+
 ## [3.0.20] - 2026-11-30
 ### Fork build (mda342)
 
