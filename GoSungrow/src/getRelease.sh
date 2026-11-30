@@ -102,15 +102,15 @@ echo bashio::log.info "Verifying the binary sha256 ..."
 EXPECTED_SHA=""
 case "${HW}" in
 	'amd64')
-		EXPECTED_SHA="59b23af09d8b1cfeff6690a904c3c019bdad2fc3a50fcd14151e636e7a282855"
+		EXPECTED_SHA="d877236f0c4efb8d2368a78e96ff181a93c6d0f9ab37d05e1de6cda6f38b87c1"
 		;;
 
 	'arm64')
-		EXPECTED_SHA="229bd89e6d35d18e3ea92634e051ccfc5560b8566039b08b4275881a1a365bea"
+		EXPECTED_SHA="fcbf00746d8825d2c61796da8065d64f91bcf8b7b8b5650ac6d3b3d8928729ad"
 		;;
 
 	'arm_6')
-		EXPECTED_SHA="c75eaea3f8a2a7d617c37a482a34714a0ee5f69287caef8d1254d9a29247a844"
+		EXPECTED_SHA="ebd30d09c032f43a98227a18c1fb35501ebdae27d6e46aeecb30e488c9873183"
 		;;
 esac
 

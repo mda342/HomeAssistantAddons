@@ -1,3 +1,19 @@
+## [3.0.19] - 2026-11-30
+### Fork build (mda342)
+
+- Restore encrypted iSolarCloud request/response transport after the legacy
+  plaintext API began returning 403. Requests use the web appkey and
+  `api_key_param` timestamp/nonce; responses are decrypted with the same
+  per-request AES key. No new Go module dependencies were introduced.
+- Stop calling the de-permissioned `powerDevicePointList` endpoint during
+  `AllCritical`; metadata discovery now uses `getDeviceList` instead of
+  `getPsTreeMenu`.
+- Route `queryDeviceRealTimeDataByPsKeys` through `queryDeviceList` with the
+  ps_id derived from the requested ps_key.
+- Migration: the legacy appkey saved by older add-on options is normalized to
+  the web appkey at runtime, so existing configurations do not need editing.
+- Updated per-arch binary sha256 for the v3.0.19 binaries.
+
 ## [3.0.18] - 2026-10-10
 ### Fork build (mda342)
 
